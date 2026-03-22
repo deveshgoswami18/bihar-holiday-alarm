@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#071526">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bihar Holiday">
+<meta name="application-name" content="Bihar Holiday Alarm">
+<meta name="description" content="UHS Alinagar-1 — Bihar Sarkar Holiday Alarm 2026">
+<title>Bihar Holiday Alarm 2026</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Bihar Holiday">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Cinzel:wght@700;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #071526;
+    --deep:   #0c1f3d;
+    --card:   #112240;
+    --gold:   #c8a84b;
+    --goldL:  #e8c96d;
+    --cream:  #fdf6e3;
+    --green:  #1a6b3a;
+    --red:    #b03020;
+    --orange: #c06010;
+    --purple: #5a2080;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bot: env(safe-area-inset-bottom, 0px);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+  body {
+    background:var(--navy);
+    color:var(--cream);
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    max-width:480px;
+    margin:0 auto;
+    padding-bottom:calc(130px + var(--safe-bot));
+    background-image:radial-gradient(ellipse at 50% 0%,rgba(200,168,75,0.1) 0%,transparent 60%);
+  }
+
+  /* ── STATUS BAR SPACER ── */
+  .status-spacer{ height:calc(var(--safe-top) + 8px); }
+
+  /* ── TOP APP BAR ── */
+  .app-bar {
+    background:linear-gradient(135deg,#0a1e40,#071526);
+    padding:12px 16px 10px;
+    border-bottom:2px solid var(--gold);
+    display:flex; align-items:center; gap:10px;
+    position:sticky; top:0; z-index:100;
+    box-shadow:0 2px 20px rgba(0,0,0,0.5);
+  }
+  .app-bar .logo { font-size:1.6rem; }
+  .app-bar-text { flex:1; }
+  .app-bar-text .app-name { font-family:'Cinzel',serif; font-size:0.95rem; font-weight:900; color:var(--gold); letter-spacing:1px; }
+  .app-bar-text .school-name { font-family:'Tiro Devanagari Hindi',serif; font-size:0.68rem; color:var(--goldL); opacity:0.85; }
+  .install-btn {
+    background:var(--gold); color:var(--navy);
+    border:none; padding:6px 12px; border-radius:20px;
+    font-size:0.68rem; font-weight:700; cursor:pointer;
+    font-family:'Poppins',sans-serif;
+    display:none;
+  }
+
+  /* ── SCROLL CONTENT ── */
+  .content { padding:12px 12px 0; }
+
+  /* ── TODAY CARD ── */
+  .today-card {
+    background:linear-gradient(135deg,var(--deep),var(--card));
+    border:1.5px solid var(--gold);
+    border-radius:16px;
+    padding:14px 16px;
+    margin-bottom:12px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:8px;
+  }
+  .today-card .date-block {}
+  .today-card .date-label { font-size:0.62rem; color:var(--goldL); letter-spacing:1.5px; text-transform:uppercase; }
+  .today-card .date-main  { font-family:'Cinzel',serif; font-size:1rem; font-weight:700; color:var(--cream); margin-top:2px; }
+  .today-card .date-hi    { font-family:'Tiro Devanagari Hindi',serif; font-size:0.72rem; color:rgba(245,232,184,0.6); }
+
+  .alarm-pill {
+    background:var(--green); color:#fff;
+    border:none; padding:8px 14px; border-radius:50px;
+    font-size:0.78rem; font-weight:600; cursor:pointer;
+    font-family:'Poppins',sans-serif;
+    display:flex; align-items:center; gap:5px;
+    transition:all 0.3s; white-space:nowrap;
+    box-shadow:0 3px 12px rgba(26,107,58,0.4);
+  }
+  .alarm-pill.off { background:#555; box-shadow:none; }
+  .alarm-pill.active { background:var(--red); box-shadow:0 3px 12px rgba(176,48,32,0.4); }
+
+  /* ── ALERT BANNER ── */
+  #alertBanner {
+    display:none;
+    background:linear-gradient(135deg,rgba(139,0,0,0.85),rgba(200,168,75,0.1));
+    border:1.5px solid var(--gold);
+    border-radius:14px;
+    padding:14px;
+    margin-bottom:12px;
+    animation:glow 2s infinite;
+  }
+  @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(200,168,75,0.4)}50%{box-shadow:0 0 18px 5px rgba(200,168,75,0.15)}}
+  .alert-row { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+  .alert-icon { font-size:1.4rem; animation:ring 2s infinite; }
+  @keyframes ring{0%,100%{transform:rotate(0)}10%,30%{transform:rotate(-15deg)}20%,40%{transform:rotate(15deg)}50%{transform:rotate(0)}}
+  .alert-title { font-size:0.9rem; font-weight:700; color:var(--gold); font-family:'Tiro Devanagari Hindi',serif; }
+  .alert-msg { font-family:'Tiro Devanagari Hindi',serif; font-size:0.82rem; color:var(--cream); line-height:1.7; }
+
+  /* ── ALERT ACTIONS ── */
+  .alert-actions { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .action-btn {
+    flex:1; min-width:80px;
+    padding:8px 10px; border-radius:10px;
+    border:none; font-size:0.72rem; font-weight:600;
+    cursor:pointer; font-family:'Poppins',sans-serif;
+    display:flex; align-items:center; justify-content:center; gap:4px;
+    transition:transform 0.15s;
+  }
+  .action-btn:active { transform:scale(0.95); }
+  .btn-sms  { background:#25D366; color:#fff; }
+  .btn-mail { background:#EA4335; color:#fff; }
+  .btn-wa   { background:#128C7E; color:#fff; }
+  .btn-copy { background:var(--gold); color:var(--navy); }
+
+  /* ── SETTINGS PANEL ── */
+  .settings-panel {
+    background:var(--card);
+    border:1px solid rgba(200,168,75,0.2);
+    border-radius:14px;
+    padding:14px;
+    margin-bottom:12px;
+    display:none;
+  }
+  .settings-panel.open { display:block; }
+  .settings-title { font-size:0.78rem; font-weight:700; color:var(--goldL); letter-spacing:1px; text-transform:uppercase; margin-bottom:10px; }
+  .setting-row { display:flex; flex-direction:column; gap:4px; margin-bottom:10px; }
+  .setting-label { font-size:0.72rem; color:rgba(245,232,184,0.65); }
+  .setting-input {
+    background:var(--deep); border:1px solid rgba(200,168,75,0.25);
+    color:var(--cream); padding:8px 12px; border-radius:8px;
+    font-size:0.85rem; font-family:'Poppins',sans-serif;
+    outline:none; width:100%;
+  }
+  .setting-input:focus { border-color:var(--gold); }
+  .save-settings-btn {
+    width:100%; background:var(--gold); color:var(--navy);
+    border:none; padding:10px; border-radius:10px;
+    font-size:0.85rem; font-weight:700; cursor:pointer;
+    font-family:'Poppins',sans-serif;
+  }
+
+  /* ── FILTER TABS ── */
+  .filter-scroll {
+    display:flex; gap:7px; overflow-x:auto; padding-bottom:4px; margin-bottom:12px;
+    scrollbar-width:none;
+  }
+  .filter-scroll::-webkit-scrollbar { display:none; }
+  .tab {
+    flex-shrink:0; padding:6px 14px; border-radius:20px;
+    border:1.5px solid; font-size:0.72rem; font-weight:600;
+    cursor:pointer; background:transparent; transition:all 0.2s;
+    font-family:'Poppins',sans-serif;
+  }
+  .tab.all   { border-color:var(--gold);  color:var(--gold);  }
+  .tab.nat   { border-color:#4db87a;      color:#4db87a;      }
+  .tab.rel   { border-color:#e07060;      color:#e07060;      }
+  .tab.bih   { border-color:#e09040;      color:#e09040;      }
+  .tab.vac   { border-color:#a070e0;      color:#a070e0;      }
+  .tab.active{ color:var(--navy) !important; }
+  .tab.all.active  { background:var(--gold);  }
+  .tab.nat.active  { background:#4db87a; }
+  .tab.rel.active  { background:#e07060; }
+  .tab.bih.active  { background:#e09040; }
+  .tab.vac.active  { background:#a070e0; }
+
+  /* ── HOLIDAY CARDS ── */
+  .hol-card {
+    background:var(--card);
+    border-radius:14px;
+    padding:14px;
+    margin-bottom:9px;
+    border-left:4px solid;
+    position:relative;
+    transition:transform 0.15s;
+    overflow:hidden;
+  }
+  .hol-card:active { transform:scale(0.98); }
+  .hol-card.nat { border-left-color:#4db87a; }
+  .hol-card.rel { border-left-color:#e07060; }
+  .hol-card.bih { border-left-color:#e09040; }
+  .hol-card.vac { border-left-color:#a070e0; }
+  .hol-card.past{ opacity:0.4; }
+  .hol-card.today-h{ border:2px solid var(--gold); background:rgba(200,168,75,0.08); }
+  .hol-card.tom-h  { border:2px solid #e07060;  background:rgba(176,48,32,0.1); }
+
+  .hol-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .hol-name { font-family:'Tiro Devanagari Hindi',serif; font-size:1rem; font-weight:bold; color:var(--cream); line-height:1.4; flex:1; }
+  .type-badge {
+    font-size:0.58rem; padding:3px 8px; border-radius:8px;
+    font-weight:700; letter-spacing:0.3px; white-space:nowrap; flex-shrink:0;
+    font-family:'Tiro Devanagari Hindi',serif;
+  }
+  .badge-nat { background:rgba(77,184,122,0.18); color:#4db87a; border:1px solid rgba(77,184,122,0.35); }
+  .badge-rel { background:rgba(224,112,96,0.18); color:#e07060; border:1px solid rgba(224,112,96,0.35); }
+  .badge-bih { background:rgba(224,144,64,0.18); color:#e09040; border:1px solid rgba(224,144,64,0.35); }
+  .badge-vac { background:rgba(160,112,224,0.18); color:#a070e0; border:1px solid rgba(160,112,224,0.35); }
+
+  .hol-meta { display:flex; align-items:center; gap:10px; margin-top:6px; flex-wrap:wrap; }
+  .hol-date { font-size:0.75rem; color:var(--goldL); }
+  .hol-day  { font-size:0.72rem; color:rgba(245,232,184,0.5); }
+  .countdown{ font-size:0.7rem; font-weight:700; margin-left:auto; font-family:'Cinzel',serif; }
+  .cd-today { color:var(--gold); }
+  .cd-soon  { color:#e07060; }
+  .cd-past  { color:rgba(245,232,184,0.3); }
+  .cd-fut   { color:rgba(245,232,184,0.55); }
+
+  .hol-actions { display:flex; gap:6px; margin-top:10px; }
+  .hol-btn {
+    flex:1; padding:7px 6px; border-radius:9px;
+    border:none; font-size:0.68rem; font-weight:600;
+    cursor:pointer; font-family:'Poppins',sans-serif;
+    display:flex; align-items:center; justify-content:center; gap:4px;
+    transition:all 0.2s;
+  }
+  .hol-btn:active { transform:scale(0.95); }
+  .hbtn-msg  { background:var(--deep); color:var(--goldL); border:1px solid rgba(200,168,75,0.25); }
+  .hbtn-sms  { background:rgba(37,211,102,0.15); color:#25D366; border:1px solid rgba(37,211,102,0.3); }
+  .hbtn-mail { background:rgba(234,67,53,0.15); color:#EA4335; border:1px solid rgba(234,67,53,0.3); }
+
+  .pin-tag {
+    position:absolute; top:0; right:14px;
+    font-size:0.6rem; font-weight:700; padding:2px 8px; border-radius:0 0 8px 8px;
+  }
+  .pin-today { background:var(--gold); color:var(--navy); }
+  .pin-tom   { background:#e07060; color:#fff; }
+
+  /* ── INSTALL BAR ── */
+  .install-bar {
+    position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+    width:100%; max-width:480px;
+    background:linear-gradient(135deg,#0a1e40,#071526);
+    border-top:2px solid var(--gold);
+    z-index:101;
+    padding:0;
+  }
+  .install-inner {
+    display:flex; flex-direction:column;
+    padding:0 0 calc(var(--safe-bot));
+  }
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    width:100%;
+    background:transparent;
+    display:flex;
+    padding:8px 0 4px;
+    border-top: none;
+  }
+  .nav-item {
+    flex:1; display:flex; flex-direction:column;
+    align-items:center; gap:3px; cursor:pointer;
+    padding:4px 0; border:none; background:none;
+    color:rgba(245,232,184,0.4); transition:color 0.2s;
+    font-family:'Poppins',sans-serif;
+  }
+  .nav-item.active { color:var(--gold); }
+  .nav-icon { font-size:1.3rem; }
+  .nav-label{ font-size:0.55rem; font-weight:600; letter-spacing:0.5px; text-transform:uppercase; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display:none; position:fixed; inset:0;
+    background:rgba(0,0,0,0.8); z-index:200;
+    align-items:flex-end; justify-content:center;
+    padding:0;
+  }
+  .modal-overlay.open { display:flex; }
+  .modal-box {
+    background:var(--deep);
+    border:1.5px solid var(--gold);
+    border-radius:24px 24px 0 0;
+    padding:20px 18px;
+    width:100%; max-width:480px;
+    position:relative;
+    max-height:85vh; overflow-y:auto;
+  }
+  .modal-handle { width:40px; height:4px; background:rgba(245,232,184,0.2); border-radius:2px; margin:0 auto 16px; }
+  .modal-title { font-family:'Tiro Devanagari Hindi',serif; font-size:1rem; font-weight:bold; color:var(--gold); margin-bottom:12px; }
+  .modal-content { font-family:'Tiro Devanagari Hindi',serif; font-size:0.92rem; color:var(--cream); line-height:1.9; min-height:80px; white-space:pre-wrap; }
+  .modal-loading { color:var(--goldL); font-style:italic; }
+  .modal-actions { display:flex; gap:8px; margin-top:16px; flex-wrap:wrap; }
+  .modal-btn {
+    flex:1; min-width:70px; padding:10px 8px; border-radius:12px;
+    border:none; font-size:0.75rem; font-weight:700;
+    cursor:pointer; font-family:'Poppins',sans-serif;
+    display:flex; align-items:center; justify-content:center; gap:5px;
+  }
+  .mbtn-copy { background:var(--gold); color:var(--navy); }
+  .mbtn-wa   { background:#25D366; color:#fff; }
+  .mbtn-sms  { background:#128C7E; color:#fff; }
+  .mbtn-mail { background:#EA4335; color:#fff; }
+
+  /* ── ABOUT PAGE ── */
+  .about-page { display:none; padding:16px 12px; }
+  .about-page.open { display:block; }
+  .about-card { background:var(--card); border:1px solid rgba(200,168,75,0.2); border-radius:14px; padding:16px; margin-bottom:12px; }
+  .about-school { font-family:'Tiro Devanagari Hindi',serif; font-size:1rem; font-weight:bold; color:var(--gold); }
+  .about-detail { font-size:0.78rem; color:rgba(245,232,184,0.65); line-height:1.8; margin-top:6px; }
+  .about-version { text-align:center; font-size:0.68rem; color:rgba(245,232,184,0.3); margin-top:16px; }
+</style>
+</head>
+<body>
+
+<div class="status-spacer"></div>
+
+<!-- APP BAR -->
+<div class="app-bar">
+  <div class="logo">🔔</div>
+  <div class="app-bar-text">
+    <div class="app-name">BIHAR HOLIDAY ALARM</div>
+    <div class="school-name">UHS Alinagar-1 • SMEOC Technology • 2026</div>
+  </div>
+  <button class="install-btn" id="installBtn" onclick="installApp()">📲 Install</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content" id="mainPage">
+
+  <!-- TODAY CARD -->
+  <div class="today-card">
+    <div class="date-block">
+      <div class="date-label">आज की तिथि</div>
+      <div class="date-main" id="todayEn">—</div>
+      <div class="date-hi"   id="todayHi">—</div>
+    </div>
+    <button class="alarm-pill off" id="alarmPill" onclick="toggleAlarm()">
+      <span>🔕</span> <span id="pillTxt">Alarm बंद</span>
+    </button>
+  </div>
+
+  <!-- ALERT BANNER -->
+  <div id="alertBanner">
+    <div class="alert-row">
+      <span class="alert-icon">🔔</span>
+      <span class="alert-title" id="alertTitle">कल अवकाश है!</span>
+    </div>
+    <div class="alert-msg" id="alertMsg"><span class="modal-loading">✨ AI संदेश बन रहा है...</span></div>
+    <div class="alert-actions">
+      <button class="action-btn btn-sms"  onclick="sendSMS(currentAlertHol)">📱 SMS</button>
+      <button class="action-btn btn-mail" onclick="sendMail(currentAlertHol)">📧 Email</button>
+      <button class="action-btn btn-wa"   onclick="sendWA()">📲 WhatsApp</button>
+      <button class="action-btn btn-copy" onclick="copyAlert()">📋 Copy</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS PANEL -->
+  <div class="settings-panel" id="settingsPanel">
+    <div class="settings-title">⚙️ Alert Settings</div>
+    <div class="setting-row">
+      <label class="setting-label">📱 आपका Mobile Number (SMS के लिए)</label>
+      <input class="setting-input" type="tel" id="phoneInput" placeholder="+91 9XXXXXXXXX" maxlength="13">
+    </div>
+    <div class="setting-row">
+      <label class="setting-label">📧 Email Address</label>
+      <input class="setting-input" type="email" id="emailInput" placeholder="example@gmail.com">
+    </div>
+    <div class="setting-row">
+      <label class="setting-label">👤 आपका नाम</label>
+      <input class="setting-input" type="text" id="nameInput" placeholder="Devesh Goswami" value="Devesh Goswami">
+    </div>
+    <button class="save-settings-btn" onclick="saveSettings()">✅ सेटिंग सहेजें</button>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filter-scroll">
+    <button class="tab all active" onclick="filterCards('all',this)">📋 सभी</button>
+    <button class="tab nat"        onclick="filterCards('nat',this)">🟢 राष्ट्रीय</button>
+    <button class="tab rel"        onclick="filterCards('rel',this)">🔴 धार्मिक</button>
+    <button class="tab bih"        onclick="filterCards('bih',this)">🟠 बिहार</button>
+    <button class="tab vac"        onclick="filterCards('vac',this)">🟣 अवकाश</button>
+  </div>
+
+  <!-- HOLIDAY LIST -->
+  <div id="holList"></div>
+</div>
+
+<!-- ABOUT PAGE -->
+<div class="about-page" id="aboutPage">
+  <div class="about-card">
+    <div class="about-school">🏫 UHS Alinagar-1</div>
+    <div class="about-detail">
+      📍 Satkodaria, Krityanand Nagar, Purnia, Bihar<br>
+      👨‍🏫 Devesh Goswami — CS Teacher (11th–12th)<br>
+      🆔 Employee ID: 24137590<br>
+      📅 Joining: 07/02/2024<br>
+      🏢 SMEOC — Content Designing Head
+    </div>
+  </div>
+  <div class="about-card">
+    <div class="about-school">📋 App के बारे में</div>
+    <div class="about-detail">
+      यह App Bihar Sarkar के ज्ञापांक-2332 (दिनांक 12.12.2025) के अनुसार<br>
+      वर्ष 2026 की सरकारी अवकाश तालिका पर आधारित है।<br><br>
+      ✅ 36 सरकारी अवकाश<br>
+      🔔 1 दिन पहले Alarm<br>
+      📱 SMS + Email + WhatsApp<br>
+      🤖 AI-powered संदेश
+    </div>
+  </div>
+  <div class="about-version">Bihar Holiday Alarm v2.0 • SMEOC Technology<br>Bihar Teachers Connect</div>
+</div>
+
+<!-- BOTTOM FIXED BAR -->
+<div id="installBar" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:linear-gradient(180deg,#0a1e40,#071526);border-top:2px solid #c8a84b;z-index:101;">
+  <!-- INSTALL ROW -->
+  <div id="installRow" style="display:flex;align-items:center;gap:10px;padding:8px 14px 6px;border-bottom:1px solid rgba(200,168,75,0.2);">
+    <span style="font-size:1.3rem;">📲</span>
+    <div style="flex:1;line-height:1.4;">
+      <div style="font-size:0.75rem;font-weight:700;color:#e8c96d;font-family:Poppins,sans-serif;">App Install करें</div>
+      <div style="font-size:0.6rem;color:rgba(245,232,184,0.5);font-family:Poppins,sans-serif;">Home Screen पर icon बनाएँ — Android &amp; iPhone</div>
+    </div>
+    <button onclick="installApp()" style="background:#c8a84b;color:#071526;border:none;padding:9px 18px;border-radius:20px;font-size:0.78rem;font-weight:700;cursor:pointer;font-family:Poppins,sans-serif;white-space:nowrap;flex-shrink:0;">➕ Install</button>
+    <button onclick="document.getElementById('installRow').style.display='none'" style="background:none;border:none;color:rgba(245,232,184,0.35);font-size:1.1rem;cursor:pointer;padding:4px;flex-shrink:0;">✕</button>
+  </div>
+  <!-- BOTTOM NAV -->
+  <div style="display:flex;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));">
+    <button class="nav-item active" id="navHome" onclick="showPage('home')" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;border:none;background:none;color:rgba(245,232,184,0.4);font-family:Poppins,sans-serif;">
+      <span style="font-size:1.3rem;">🏠</span>
+      <span style="font-size:0.55rem;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;">Home</span>
+    </button>
+    <button class="nav-item" id="navSettings" onclick="showPage('settings')" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;border:none;background:none;color:rgba(245,232,184,0.4);font-family:Poppins,sans-serif;">
+      <span style="font-size:1.3rem;">⚙️</span>
+      <span style="font-size:0.55rem;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;">Settings</span>
+    </button>
+    <button class="nav-item" id="navAbout" onclick="showPage('about')" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;border:none;background:none;color:rgba(245,232,184,0.4);font-family:Poppins,sans-serif;">
+      <span style="font-size:1.3rem;">🏫</span>
+      <span style="font-size:0.55rem;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;">School</span>
+    </button>
+  </div>
+</div>
+
+<!-- AI MESSAGE MODAL -->
+<div class="modal-overlay" id="msgModal">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modalTitle">✉️ अवकाश संदेश</div>
+    <div class="modal-content" id="modalContent"><span class="modal-loading">✨ AI संदेश बन रहा है...</span></div>
+    <div class="modal-actions">
+      <button class="modal-btn mbtn-copy" onclick="copyMsg()">📋 Copy</button>
+      <button class="modal-btn mbtn-wa"   onclick="shareModalWA()">📲 WA</button>
+      <button class="modal-btn mbtn-sms"  onclick="shareModalSMS()">📱 SMS</button>
+      <button class="modal-btn mbtn-mail" onclick="shareModalMail()">📧 Mail</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+const holidays = [
+  { cr:'01', name:'मकर संक्रान्ति',                    date:'2026-01-14', dH:'14 जनवरी',        day:'बुधवार',   type:'rel' },
+  { cr:'02', name:'बसंत पंचमी',                         date:'2026-01-23', dH:'23 जनवरी',        day:'शुक्रवार', type:'rel' },
+  { cr:'03', name:'गणतंत्र दिवस',                       date:'2026-01-26', dH:'26 जनवरी',        day:'सोमवार',   type:'nat' },
+  { cr:'04', name:'संत रविदास जयंती',                   date:'2026-02-01', dH:'01 फरवरी',        day:'रविवार',   type:'rel' },
+  { cr:'05', name:'सब-ए-बारात',                         date:'2026-02-04', dH:'04 फरवरी',        day:'बुधवार',   type:'rel' },
+  { cr:'06', name:'महाशिवरात्रि',                       date:'2026-02-15', dH:'15 फरवरी',        day:'रविवार',   type:'rel' },
+  { cr:'07', name:'होली',                               date:'2026-03-03', dH:'03–04 मार्च',     day:'मंगलवार',  type:'rel' },
+  { cr:'08', name:'रमजान का अनिम जुम्मा',                date:'2026-03-13', dH:'13 मार्च',        day:'शुक्रवार', type:'rel' },
+  { cr:'09', name:'ईद-उल-फितर',                         date:'2026-03-21', dH:'21 मार्च',        day:'शनिवार',   type:'rel' },
+  { cr:'10', name:'बिहार दिवस',                         date:'2026-03-22', dH:'22 मार्च',        day:'रविवार',   type:'bih' },
+  { cr:'11', name:'रामनवमी',                            date:'2026-03-27', dH:'27 मार्च',        day:'शुक्रवार', type:'rel' },
+  { cr:'12', name:'महावीर जयंती',                       date:'2026-03-31', dH:'31 मार्च',        day:'मंगलवार',  type:'rel' },
+  { cr:'13', name:'गुड फ्राइडे',                        date:'2026-04-03', dH:'03 अप्रैल',       day:'शुक्रवार', type:'rel' },
+  { cr:'14', name:'अम्बेडकर जयंती',                    date:'2026-04-14', dH:'14 अप्रैल',       day:'मंगलवार',  type:'nat' },
+  { cr:'15', name:'वीर कुँवर सिंह जयंती',               date:'2026-04-23', dH:'23 अप्रैल',       day:'गुरुवार',  type:'bih' },
+  { cr:'16', name:'जानकी नवमी',                         date:'2026-04-25', dH:'25 अप्रैल',       day:'शनिवार',   type:'bih' },
+  { cr:'17', name:'मई दिवस / बुद्ध पूर्णिमा',            date:'2026-05-01', dH:'01 मई',           day:'शुक्रवार', type:'nat' },
+  { cr:'18', name:'ईद-उल-अज़हा (बकरीद)',                date:'2026-05-28', dH:'28 मई',           day:'गुरुवार',  type:'rel' },
+  { cr:'19', name:'ग्रीष्मकालीन अवकाश',                 date:'2026-06-01', dH:'01–20 जून',       day:'सोमवार',   type:'vac' },
+  { cr:'20', name:'मुहर्रम',                            date:'2026-06-26', dH:'26 जून',          day:'शुक्रवार', type:'rel' },
+  { cr:'21', name:'कबीर जयंती',                         date:'2026-06-29', dH:'29 जून',          day:'सोमवार',   type:'rel' },
+  { cr:'22', name:'चेहल्लुम',                           date:'2026-08-04', dH:'04 अगस्त',        day:'मंगलवार',  type:'rel' },
+  { cr:'23', name:'स्वतंत्रता दिवस',                    date:'2026-08-15', dH:'15 अगस्त',        day:'शनिवार',   type:'nat' },
+  { cr:'24', name:'अंतिम श्रावणी सोमवार',               date:'2026-08-24', dH:'24 अगस्त',        day:'सोमवार',   type:'rel' },
+  { cr:'25', name:'हजरत मो. साहब जन्म दिवस',            date:'2026-08-26', dH:'26 अगस्त',        day:'बुधवार',   type:'rel' },
+  { cr:'26', name:'रक्षाबंधन',                          date:'2026-08-28', dH:'28 अगस्त',        day:'शुक्रवार', type:'rel' },
+  { cr:'27', name:'श्रीकृष्ण जन्माष्टमी',               date:'2026-09-04', dH:'04 सितम्बर',      day:'शुक्रवार', type:'rel' },
+  { cr:'28', name:'हरि तालिका व्रत (तीज)',               date:'2026-09-14', dH:'14 सितम्बर',      day:'सोमवार',   type:'rel' },
+  { cr:'29', name:'अनंत चतुर्दशी',                      date:'2026-09-25', dH:'25 सितम्बर',      day:'शुक्रवार', type:'rel' },
+  { cr:'30', name:'महात्मा गांधी जयंती',                date:'2026-10-02', dH:'02 अक्टूबर',      day:'शुक्रवार', type:'nat' },
+  { cr:'31', name:'जीवित पुत्रिका व्रत',                date:'2026-10-05', dH:'05 अक्टूबर',      day:'सोमवार',   type:'rel' },
+  { cr:'32', name:'दुर्गा पूजा (कलश स्थापन)',            date:'2026-10-11', dH:'11 अक्टूबर',      day:'रविवार',   type:'rel' },
+  { cr:'33', name:'दुर्गा पूजा',                        date:'2026-10-17', dH:'17–21 अक्टूबर',   day:'शनिवार',   type:'rel' },
+  { cr:'34', name:'दीपावली / छठ पूजा अवकाश',            date:'2026-11-07', dH:'07–17 नवम्बर',    day:'शनिवार',   type:'vac' },
+  { cr:'35', name:'गुरु नानक जयंती',                    date:'2026-11-24', dH:'24 नवम्बर',       day:'मंगलवार',  type:'rel' },
+  { cr:'36', name:'शीतकालीन अवकाश (क्रिसमस)',           date:'2026-12-25', dH:'25–31 दिसम्बर',   day:'गुरुवार',  type:'vac' },
+];
+
+const typeLabel = { nat:'राष्ट्रीय', rel:'धार्मिक', bih:'बिहार विशेष', vac:'दीर्घ अवकाश' };
+let alarmOn = false, alarmTimer = null;
+let currentModalMsg = '', currentAlertMsg = '', currentAlertHol = null;
+let deferredPrompt = null;
+
+// ── SETTINGS ──
+function loadSettings() {
+  return {
+    phone: localStorage.getItem('phone') || '',
+    email: localStorage.getItem('email') || '',
+    name:  localStorage.getItem('userName') || 'Devesh Goswami',
+  };
+}
+function saveSettings() {
+  localStorage.setItem('phone',    document.getElementById('phoneInput').value.trim());
+  localStorage.setItem('email',    document.getElementById('emailInput').value.trim());
+  localStorage.setItem('userName', document.getElementById('nameInput').value.trim());
+  const btn = document.querySelector('.save-settings-btn');
+  btn.textContent = '✅ सहेजा गया!';
+  setTimeout(() => btn.textContent = '✅ सेटिंग सहेजें', 2000);
+}
+
+// ── DATE UTILS ──
+function today() { const d=new Date(); return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
+function parseD(s){ const[y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
+function diff(s){ return Math.round((parseD(s)-today())/86400000); }
+
+// ── RENDER ──
+function renderCards(filter='all') {
+  const list = document.getElementById('holList');
+  list.innerHTML='';
+  holidays.forEach((h,i) => {
+    if(filter!=='all' && h.type!==filter) return;
+    const d=diff(h.date), past=d<0;
+    const isToday=d===0, isTom=d===1;
+    let cls=`hol-card ${h.type}`+(past?' past':'')+(isToday?' today-h':'')+(isTom?' tom-h':'');
+    let cd='', cdCls='cd-fut';
+    if(isToday){cd='🎉 आज!'; cdCls='cd-today';}
+    else if(isTom){cd='⚠️ कल!'; cdCls='cd-soon';}
+    else if(past){cd=Math.abs(d)+'d पहले'; cdCls='cd-past';}
+    else{cd=d+'d बाद';}
+    const pin = isToday?'<span class="pin-tag pin-today">आज</span>':isTom?'<span class="pin-tag pin-tom">कल!</span>':'';
+    const btns = !past ? `
+      <div class="hol-actions">
+        <button class="hol-btn hbtn-msg"  onclick="openModal(${i})">✨ Message</button>
+        <button class="hol-btn hbtn-sms"  onclick="sendSMS(holidays[${i}])">📱 SMS</button>
+        <button class="hol-btn hbtn-mail" onclick="sendMail(holidays[${i}])">📧 Mail</button>
+      </div>` : '';
+    const card = document.createElement('div');
+    card.className = cls;
+    card.innerHTML = `
+      ${pin}
+      <div class="hol-top">
+        <div class="hol-name">${h.name}</div>
+        <span class="type-badge badge-${h.type}">${typeLabel[h.type]}</span>
+      </div>
+      <div class="hol-meta">
+        <span class="hol-date">📅 ${h.dH}</span>
+        <span class="hol-day">${h.day}</span>
+        <span class="countdown ${cdCls}">${cd}</span>
+      </div>
+      ${btns}
+    `;
+    list.appendChild(card);
+  });
+}
+
+function filterCards(type,btn) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards(type);
+}
+
+// ── ALARM ──
+function toggleAlarm() {
+  if(!alarmOn) {
+    if(Notification.permission==='default') {
+      Notification.requestPermission().then(p=>{
+        if(p==='granted') activateAlarm();
+        else alert('Browser Settings में Notification Allow करें।');
+      });
+    } else if(Notification.permission==='granted') {
+      activateAlarm();
+    } else {
+      alert('Browser Settings में Notification Allow करें।');
+    }
+  } else { deactivateAlarm(); }
+}
+function activateAlarm() {
+  alarmOn=true;
+  const pill=document.getElementById('alarmPill');
+  pill.className='alarm-pill active';
+  pill.innerHTML='<span>🔔</span> <span>Alarm चालू</span>';
+  checkAlarm(); alarmTimer=setInterval(checkAlarm,60000);
+}
+function deactivateAlarm() {
+  alarmOn=false; clearInterval(alarmTimer);
+  const pill=document.getElementById('alarmPill');
+  pill.className='alarm-pill off';
+  pill.innerHTML='<span>🔕</span> <span>Alarm बंद</span>';
+  document.getElementById('alertBanner').style.display='none';
+}
+
+async function checkAlarm() {
+  const tom=holidays.find(h=>diff(h.date)===1);
+  const tod=holidays.find(h=>diff(h.date)===0);
+  const h=tom||tod;
+  if(!h){ document.getElementById('alertBanner').style.display='none'; return; }
+  currentAlertHol=h;
+  const pre=tom?'कल':'आज';
+  document.getElementById('alertBanner').style.display='block';
+  document.getElementById('alertTitle').textContent=`🔔 ${pre} अवकाश: ${h.name}`;
+  document.getElementById('alertMsg').innerHTML='<span class="modal-loading">✨ AI संदेश बन रहा है...</span>';
+  if(tom && Notification.permission==='granted') {
+    new Notification(`🔔 कल ${h.name} — UHS Alinagar-1`,{
+      body:`${h.dH} (${h.day}) को विद्यालय बंद रहेगा। तैयारी कर लें! 🙏`,
+    });
+  }
+  currentAlertMsg = await genMsg(h, pre);
+  document.getElementById('alertMsg').textContent=currentAlertMsg;
+}
+
+// ── AI MESSAGE ──
+async function genMsg(h, prefix='') {
+  const s=loadSettings();
+  const prompt=`Bihar ke school teacher ${s.name}, UHS Alinagar-1, Purnia, Bihar ke liye ek warm aur motivating Hindi WhatsApp message likho.
+Avkash: "${h.name}", Tithi: ${h.dH} (${h.day})${prefix?`, Yeh avkash ${prefix} hai`:''}
+Message mein: avkash ki badhai, ek line mahatva, teachers aur students ke liye shubhkamna, emojis.
+4-5 lines. Sirf Devanagari Hindi. Sirf message.`;
+  try {
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:400,messages:[{role:'user',content:prompt}]})
+    });
+    const data=await resp.json();
+    return data.content?.[0]?.text||fallbackMsg(h,s.name);
+  } catch(e){ return fallbackMsg(h,s.name); }
+}
+function fallbackMsg(h,name){
+  return `🎉 ${h.name} की हार्दिक शुभकामनाएँ!\n\nसभी शिक्षकों एवं विद्यार्थियों को इस पावन अवसर पर ढेर सारी बधाई। 🙏\n\nखुशियाँ मनाएँ, आनंद लें!\n\n— ${name}\nUHS Alinagar-1, Purnia, Bihar`;
+}
+
+// ── MODAL ──
+async function openModal(idx) {
+  const h=holidays[idx];
+  const d=diff(h.date);
+  const pre=d===0?'आज':d===1?'कल':`${d} दिन बाद`;
+  document.getElementById('modalTitle').textContent=`✉️ ${h.name}`;
+  document.getElementById('modalContent').innerHTML='<span class="modal-loading">✨ AI संदेश बन रहा है...</span>';
+  document.getElementById('msgModal').classList.add('open');
+  currentModalMsg='';
+  currentModalMsg=await genMsg(h,pre);
+  document.getElementById('modalContent').textContent=currentModalMsg;
+}
+function closeModal(){ document.getElementById('msgModal').classList.remove('open'); }
+document.getElementById('msgModal').addEventListener('click',e=>{ if(e.target===document.getElementById('msgModal'))closeModal(); });
+
+// ── SHARE ACTIONS ──
+function copyMsg() {
+  if(!currentModalMsg) return;
+  navigator.clipboard.writeText(currentModalMsg).then(()=>{
+    const b=document.querySelector('.mbtn-copy');
+    b.textContent='✅ Copied!'; setTimeout(()=>b.textContent='📋 Copy',2000);
+  });
+}
+function shareModalWA(){ if(currentModalMsg) window.open('https://wa.me/?text='+encodeURIComponent(currentModalMsg),'_blank'); }
+function shareModalSMS(){ const s=loadSettings(); if(currentModalMsg) window.open(`sms:${s.phone}?body=${encodeURIComponent(currentModalMsg)}`); }
+function shareModalMail(){
+  const s=loadSettings();
+  if(!currentModalMsg) return;
+  const sub=encodeURIComponent('Bihar Avkash Shubhkamna — UHS Alinagar-1');
+  window.open(`mailto:${s.email}?subject=${sub}&body=${encodeURIComponent(currentModalMsg)}`);
+}
+
+function sendSMS(h) {
+  if(!h) return;
+  const s=loadSettings();
+  const msg=`🔔 Bihar Avkash Suchana\n${h.name} — ${h.dH} (${h.day})\nUHS Alinagar-1 mein avkash rahega.\n— ${s.name}`;
+  window.open(`sms:${s.phone}?body=${encodeURIComponent(msg)}`);
+}
+function sendMail(h) {
+  if(!h) return;
+  const s=loadSettings();
+  const sub=encodeURIComponent(`Bihar Avkash: ${h.name} — ${h.dH}`);
+  const body=encodeURIComponent(`प्रिय महोदय/महोदया,\n\n${h.name} (${h.dH}, ${h.day}) के अवसर पर UHS Alinagar-1 में अवकाश रहेगा।\n\nसभी को हार्दिक शुभकामनाएँ! 🙏\n\n— ${s.name}\nUHS Alinagar-1, Purnia, Bihar`);
+  window.open(`mailto:${s.email}?subject=${sub}&body=${body}`);
+}
+function sendWA(){ if(currentAlertMsg) window.open('https://wa.me/?text='+encodeURIComponent(currentAlertMsg),'_blank'); }
+function copyAlert(){
+  if(!currentAlertMsg) return;
+  navigator.clipboard.writeText(currentAlertMsg).then(()=>{
+    const b=document.querySelector('.btn-copy');
+    b.textContent='✅ Copied!'; setTimeout(()=>b.textContent='📋 Copy',2000);
+  });
+}
+
+// ── PAGES ──
+function showPage(page) {
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(page==='home') {
+    document.getElementById('mainPage').style.display='block';
+    document.getElementById('aboutPage').classList.remove('open');
+    document.getElementById('settingsPanel').classList.remove('open');
+    document.getElementById('navHome').classList.add('active');
+  } else if(page==='settings') {
+    const s=loadSettings();
+    document.getElementById('phoneInput').value=s.phone;
+    document.getElementById('emailInput').value=s.email;
+    document.getElementById('nameInput').value=s.name;
+    document.getElementById('mainPage').style.display='block';
+    document.getElementById('settingsPanel').classList.toggle('open');
+    document.getElementById('aboutPage').classList.remove('open');
+    document.getElementById('navSettings').classList.add('active');
+  } else if(page==='about') {
+    document.getElementById('mainPage').style.display='none';
+    document.getElementById('aboutPage').classList.add('open');
+    document.getElementById('navAbout').classList.add('active');
+  }
+}
+
+// ── PWA INSTALL ──
+window.addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault(); deferredPrompt=e;
+});
+function installApp(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(r=>{
+      deferredPrompt=null;
+      if(r.outcome==='accepted') document.getElementById('installRow').style.display='none';
+    });
+  } else {
+    // Show manual instructions
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isAndroid = /android/i.test(navigator.userAgent);
+    let msg = '';
+    if(isIOS){
+      msg = '📱 iPhone/iPad पर Install करने के लिए:\n\n1. Safari browser में यह page खोलें\n2. नीचे Share बटन (□↑) दबाएँ\n3. "Add to Home Screen" चुनें\n4. "Add" दबाएँ\n\nApp Home Screen पर आ जाएगी! 🎉';
+    } else if(isAndroid){
+      msg = '📱 Android पर Install करने के लिए:\n\n1. Chrome browser में यह page खोलें\n2. ऊपर ⋮ (3 dots) menu दबाएँ\n3. "Add to Home screen" या "Install app" चुनें\n4. "Add" दबाएँ\n\nApp Home Screen पर आ जाएगी! 🎉';
+    } else {
+      msg = '💻 Desktop पर Install करने के लिए:\n\nChrome address bar में दाईं तरफ Install icon (⊕) दबाएँ।\n\nया Chrome menu → "Install Bihar Holiday Alarm"';
+    }
+    alert(msg);
+  }
+}
+
+// ── INIT ──
+const t=new Date();
+document.getElementById('todayEn').textContent=t.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+document.getElementById('todayHi').textContent=t.toLocaleDateString('hi-IN',{weekday:'long',month:'long',day:'numeric'});
+renderCards();
+
+// Auto-check banner on load
+setTimeout(()=>{ const tom=holidays.find(h=>diff(h.date)===1), tod=holidays.find(h=>diff(h.date)===0); if(tom||tod){ currentAlertHol=tom||tod; const pre=tom?'कल':'आज'; document.getElementById('alertBanner').style.display='block'; document.getElementById('alertTitle').textContent=`🔔 ${pre} अवकाश: ${currentAlertHol.name}`; document.getElementById('alertMsg').innerHTML='<span class="modal-loading">✨ AI संदेश बन रहा है...</span>'; genMsg(currentAlertHol,pre).then(m=>{ currentAlertMsg=m; document.getElementById('alertMsg').textContent=m; }); } },600);
+</script>
+
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('/sw.js')
+      .then(r=>console.log('[SW] Registered'))
+      .catch(e=>console.log('[SW] Error',e));
+  });
+}
+</script>
+</body>
+</html>

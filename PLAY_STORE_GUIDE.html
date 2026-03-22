@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Play Store Guide — Bihar Holiday App</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#071526;--gold:#c8a84b;--goldL:#e8c96d;--cream:#fdf6e3;--green:#1a6b3a;--card:#0c1f3d;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--navy);color:var(--cream);font-family:'Poppins',sans-serif;padding:16px;max-width:700px;margin:0 auto;}
+  h1{font-family:'Tiro Devanagari Hindi',serif;font-size:1.5rem;color:var(--gold);text-align:center;padding:20px 0 6px;border-bottom:2px solid var(--gold);margin-bottom:20px;}
+  h2{font-family:'Tiro Devanagari Hindi',serif;font-size:1.05rem;color:var(--goldL);margin:20px 0 10px;}
+  .step-card{background:var(--card);border-radius:12px;padding:16px;margin-bottom:12px;border-left:4px solid var(--gold);}
+  .step-num{background:var(--gold);color:var(--navy);font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:10px;display:inline-block;margin-bottom:8px;}
+  .step-title{font-family:'Tiro Devanagari Hindi',serif;font-size:1rem;color:var(--cream);font-weight:bold;margin-bottom:6px;}
+  .step-desc{font-family:'Tiro Devanagari Hindi',serif;font-size:0.82rem;color:rgba(245,232,184,0.8);line-height:1.8;}
+  .link-box{background:rgba(200,168,75,0.1);border:1px solid var(--gold);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:0.78rem;color:var(--goldL);word-break:break-all;}
+  .note{background:rgba(26,107,58,0.2);border:1px solid rgba(26,107,58,0.5);border-radius:8px;padding:10px;margin-top:8px;font-family:'Tiro Devanagari Hindi',serif;font-size:0.78rem;color:#88dda8;}
+  .warn{background:rgba(176,48,32,0.2);border:1px solid rgba(176,48,32,0.4);border-radius:8px;padding:10px;margin-top:8px;font-family:'Tiro Devanagari Hindi',serif;font-size:0.78rem;color:#f09090;}
+  .free-badge{background:var(--green);color:#fff;font-size:0.65rem;font-weight:700;padding:2px 8px;border-radius:8px;margin-left:6px;}
+  .paid-badge{background:#b03020;color:#fff;font-size:0.65rem;font-weight:700;padding:2px 8px;border-radius:8px;margin-left:6px;}
+  table{width:100%;border-collapse:collapse;margin-top:8px;}
+  td,th{padding:8px 10px;font-family:'Tiro Devanagari Hindi',serif;font-size:0.78rem;border:1px solid rgba(200,168,75,0.15);text-align:left;}
+  th{background:rgba(200,168,75,0.15);color:var(--goldL);}
+  .section-divider{border:none;border-top:1px solid rgba(200,168,75,0.15);margin:20px 0;}
+</style>
+</head>
+<body>
+
+<h1>📱 Bihar Holiday App — Play Store Guide</h1>
+<p style="text-align:center;font-family:'Tiro Devanagari Hindi',serif;font-size:0.8rem;color:rgba(245,232,184,0.5);margin-bottom:20px;">UHS Alinagar-1 | SMEOC Technology | Devesh Goswami</p>
+
+<!-- PART 1 -->
+<h2>🔰 भाग 1 — GitHub पर App Upload करें <span class="free-badge">FREE</span></h2>
+
+<div class="step-card">
+  <div class="step-num">Step 1</div>
+  <div class="step-title">GitHub Account बनाएँ</div>
+  <div class="step-desc">
+    नीचे link पर जाएँ और free account बनाएँ:<br>
+    <div class="link-box">👉 https://github.com/signup</div>
+    Username: <strong>devesh-goswami</strong> जैसा कुछ रखें<br>
+    Email: अपना Gmail डालें
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">Step 2</div>
+  <div class="step-title">New Repository बनाएँ</div>
+  <div class="step-desc">
+    1. Login के बाद ऊपर <strong>"+"</strong> → <strong>"New repository"</strong> click करें<br>
+    2. Repository name: <strong>bihar-holiday-alarm</strong><br>
+    3. <strong>Public</strong> select करें<br>
+    4. <strong>"Create repository"</strong> button दबाएँ
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">Step 3</div>
+  <div class="step-title">Files Upload करें</div>
+  <div class="step-desc">
+    1. Repository खुलने पर <strong>"uploading an existing file"</strong> click करें<br>
+    2. ये सभी files drag & drop करें:<br>
+    &nbsp;&nbsp;&nbsp;📄 index.html<br>
+    &nbsp;&nbsp;&nbsp;📄 manifest.json<br>
+    &nbsp;&nbsp;&nbsp;📄 sw.js<br>
+    &nbsp;&nbsp;&nbsp;📁 icons/ (सभी icon files)<br>
+    3. नीचे <strong>"Commit changes"</strong> button दबाएँ
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">Step 4</div>
+  <div class="step-title">GitHub Pages चालू करें</div>
+  <div class="step-desc">
+    1. Repository में <strong>Settings</strong> tab click करें<br>
+    2. बाईं तरफ <strong>"Pages"</strong> click करें<br>
+    3. Branch: <strong>main</strong> select करें, folder: <strong>/ (root)</strong><br>
+    4. <strong>"Save"</strong> दबाएँ<br>
+    5. कुछ minutes में आपकी website live होगी:<br>
+    <div class="link-box">🌐 https://devesh-goswami.github.io/bihar-holiday-alarm/</div>
+  </div>
+  <div class="note">✅ अब यह URL किसी भी phone पर खोलें — App install का option आएगा!</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- PART 2 -->
+<h2>🏪 भाग 2 — PWABuilder से Android App बनाएँ <span class="free-badge">FREE</span></h2>
+
+<div class="step-card">
+  <div class="step-num">Step 5</div>
+  <div class="step-title">PWABuilder Website पर जाएँ</div>
+  <div class="step-desc">
+    <div class="link-box">👉 https://www.pwabuilder.com</div>
+    अपना GitHub Pages URL डालें और <strong>"Start"</strong> दबाएँ
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">Step 6</div>
+  <div class="step-title">Android Package बनाएँ</div>
+  <div class="step-desc">
+    1. Score check होने के बाद <strong>"Package For Stores"</strong> click करें<br>
+    2. <strong>Android</strong> option select करें<br>
+    3. <strong>"Generate"</strong> दबाएँ<br>
+    4. <strong>.aab file</strong> download होगी — यही Play Store पर जाएगी
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- PART 3 -->
+<h2>🎯 भाग 3 — Play Store पर Publish करें <span class="paid-badge">₹2,100 एक बार</span></h2>
+
+<div class="step-card">
+  <div class="step-num">Step 7</div>
+  <div class="step-title">Google Play Console Account</div>
+  <div class="step-desc">
+    <div class="link-box">👉 https://play.google.com/console</div>
+    1. Gmail से login करें<br>
+    2. <strong>Developer registration fee: $25 (≈ ₹2,100)</strong> — एक बार देनी होगी<br>
+    3. Card या UPI से payment करें
+  </div>
+  <div class="warn">⚠️ यह fee एक बार है — फिर कभी नहीं देनी। आप unlimited apps publish कर सकते हैं।</div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">Step 8</div>
+  <div class="step-title">App Details भरें</div>
+  <div class="step-desc">
+    <table>
+      <tr><th>Field</th><th>क्या भरें</th></tr>
+      <tr><td>App Name</td><td>Bihar Holiday Alarm 2026</td></tr>
+      <tr><td>Short Description</td><td>Bihar Sarkar Avkash Alarm by SMEOC</td></tr>
+      <tr><td>Category</td><td>Education</td></tr>
+      <tr><td>Content Rating</td><td>Everyone</td></tr>
+      <tr><td>Price</td><td>Free</td></tr>
+      <tr><td>Country</td><td>India</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">Step 9</div>
+  <div class="step-title">.aab File Upload करें</div>
+  <div class="step-desc">
+    1. <strong>"Create new release"</strong> click करें<br>
+    2. PWABuilder से download की .aab file upload करें<br>
+    3. <strong>"Review release"</strong> → <strong>"Start rollout"</strong><br>
+    4. Review time: <strong>3–7 दिन</strong>
+  </div>
+  <div class="note">✅ Approve होते ही App Play Store पर live हो जाएगी! 🎉</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- SUMMARY -->
+<h2>📋 Summary — कुल खर्च और समय</h2>
+<div class="step-card" style="border-left-color:#4db87a;">
+  <table>
+    <tr><th>काम</th><th>खर्च</th><th>समय</th></tr>
+    <tr><td>GitHub + Hosting</td><td>₹0 (Free)</td><td>30 मिनट</td></tr>
+    <tr><td>PWABuilder App</td><td>₹0 (Free)</td><td>10 मिनट</td></tr>
+    <tr><td>Play Console Fee</td><td>₹2,100 (एक बार)</td><td>5 मिनट</td></tr>
+    <tr><td>Review & Publish</td><td>₹0</td><td>3–7 दिन</td></tr>
+    <tr><td><strong>कुल</strong></td><td><strong>₹2,100</strong></td><td><strong>~1 सप्ताह</strong></td></tr>
+  </table>
+  <div class="note">✅ एक बार ₹2,100 देने के बाद — आप जीवनभर unlimited apps publish कर सकते हैं!</div>
+</div>
+
+<p style="text-align:center;margin-top:20px;font-family:'Tiro Devanagari Hindi',serif;font-size:0.75rem;color:rgba(245,232,184,0.35);">
+  SMEOC Technology | Bihar Teachers Connect | Devesh Goswami, UHS Alinagar-1
+</p>
+
+</body>
+</html>
